@@ -43,6 +43,8 @@ const MODEL_PROVIDER_LABELS: Record<string, string> = {
 };
 
 const VAULT_TAB_REFRESH_DELAY_MS = 420;
+const OPENAI_TITLE_MODEL = "gpt-6-luna";
+const OPENROUTER_TITLE_MODEL = "openai/gpt-6-luna";
 
 // Friendly status labels shown in the chat while a tool call is in flight.
 // Falls back to "Working" for any tool not listed here.
@@ -1672,9 +1674,9 @@ export default function App() {
       // Pick the fastest cheap model available for title generation
       const titleReq: TitleRequest = (() => {
         const cfg = appConfig;
-        if (hasConfiguredSecret(cfg?.openai_api_key)) return { platform: "openai", model: "gpt-5-nano", message: text };
+        if (hasConfiguredSecret(cfg?.openai_api_key)) return { platform: "openai", model: OPENAI_TITLE_MODEL, message: text };
         if (hasConfiguredSecret(cfg?.anthropic_api_key)) return { platform: "anthropic", model: "claude-haiku-4-5-20251001", message: text };
-        if (hasConfiguredSecret(cfg?.openrouter_api_key)) return { platform: "openrouter", model: "openai/gpt-5-nano", message: text };
+        if (hasConfiguredSecret(cfg?.openrouter_api_key)) return { platform: "openrouter", model: OPENROUTER_TITLE_MODEL, message: text };
         return { platform: mapped.platform, model: mapped.model, message: text };
       })();
 
