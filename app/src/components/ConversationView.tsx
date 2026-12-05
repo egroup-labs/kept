@@ -25,6 +25,7 @@ const MODEL_NAMES: Record<string, string> = {
   "gpt-5": "GPT-5",
   "gpt-5-instant": "GPT-5 Instant",
   "gpt-5-nano": "GPT-5 Nano",
+  "gpt-6-luna": "GPT-6 Luna",
   "gpt-5-pro": "GPT-5 Pro",
   "gpt-5-thinking": "GPT-5 Thinking",
   "gpt-5-1": "GPT-5.1",

@@ -54,6 +54,11 @@ where
     f(kg)
 }
 
+// Small models used for the digest. Check the provider deprecation pages before changing a date-stamped id.
+const OPENAI_DIGEST_MODEL: &str = "gpt-6-luna";
+const OPENROUTER_DIGEST_MODEL: &str = "openai/gpt-6-luna";
+const ANTHROPIC_DIGEST_MODEL: &str = "claude-sonnet-4-6";
+
 fn effective_graph_limit(limit: Option<usize>) -> usize {
     match limit {
         Some(n) if n > 0 => n,
@@ -1892,21 +1897,21 @@ pub async fn cmd_generate_digest(
                 .openai_api_key
                 .as_deref()
                 .ok_or("OpenAI API key not configured. Set it in Settings.")?;
-            call_openai_digest("gpt-5-nano", api_key, &prompt).await?
+            call_openai_digest(OPENAI_DIGEST_MODEL, api_key, &prompt).await?
         }
         "anthropic" => {
             let api_key = cfg
                 .anthropic_api_key
                 .as_deref()
                 .ok_or("Anthropic API key not configured. Set it in Settings.")?;
-            call_anthropic_digest("claude-sonnet-4-20250514", api_key, &prompt).await?
+            call_anthropic_digest(ANTHROPIC_DIGEST_MODEL, api_key, &prompt).await?
         }
         "openrouter" => {
             let api_key = cfg
                 .openrouter_api_key
                 .as_deref()
                 .ok_or("OpenRouter API key not configured. Set it in Settings.")?;
-            call_openrouter_digest("openai/gpt-5-nano", api_key, &prompt).await?
+            call_openrouter_digest(OPENROUTER_DIGEST_MODEL, api_key, &prompt).await?
         }
         _ => {
             let model = cfg.ollama_model.as_deref().unwrap_or("gemma3:1b");
@@ -3652,21 +3657,21 @@ pub async fn cmd_list_models(
                 owned_by: Some("anthropic".to_string()),
             },
             AvailableModel {
-                id: "claude-sonnet-4-5".to_string(),
+                id: "claude-sonnet-5-5".to_string(),
                 provider: provider.clone(),
-                display_name: Some("Sonnet 4.5".to_string()),
+                display_name: Some("Sonnet 5.5".to_string()),
                 owned_by: Some("anthropic".to_string()),
             },
             AvailableModel {
-                id: "claude-haiku-3-5".to_string(),
+                id: "claude-haiku-4-5-20251001".to_string(),
                 provider: provider.clone(),
-                display_name: Some("Haiku 3.5".to_string()),
+                display_name: Some("Haiku 4.5".to_string()),
                 owned_by: Some("anthropic".to_string()),
             },
             AvailableModel {
-                id: "claude-opus-4".to_string(),
+                id: "claude-opus-4-8".to_string(),
                 provider: provider.clone(),
-                display_name: Some("Opus 4".to_string()),
+                display_name: Some("Opus 4.8".to_string()),
                 owned_by: Some("anthropic".to_string()),
             },
         ]),

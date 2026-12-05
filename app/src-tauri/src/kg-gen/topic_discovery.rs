@@ -688,7 +688,7 @@ mod tests {
         eprintln!("\n=== PROMPT ({} chars) ===\n{}\n", prompt.len(), prompt);
 
         // Call LLM
-        let topics = discover_topics("openai", "gpt-5-nano", &conversations)
+        let topics = discover_topics("openai", "gpt-6-luna", &conversations)
             .await
             .unwrap();
 
@@ -797,7 +797,7 @@ mod tests {
 
         // Step 2: Discover topics
         let provider = "openai";
-        let model = "gpt-5-nano";
+        let model = "gpt-6-luna";
         eprintln!(
             "Step 2: Discovering topics via {} / {} ...",
             provider, model
